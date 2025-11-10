@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blurp - Hiring Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        :root {
+            --primary-green: #00D084;
+            --dark-text: #1A1D29;
+            --light-text: #6B7280;
+            --border-color: #E5E7EB;
+            --card-bg: #FFFFFF;
+            --bg-color: #F9FAFB;
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--dark-text);
+            line-height: 1.4;
+            font-size: 13px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            width: 32px;
+            height: 24px;
+            border-radius: 4px;
+            background-color: var(--primary-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .logo-text {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark-text);
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 24px;
+        }
+        
+        .nav-tab {
+            font-size: 13px;
+            color: var(--light-text);
+            text-decoration: none;
+            padding: 8px 0;
+            transition: color 0.2s ease;
+        }
+        
+        .nav-tab:hover {
+            color: var(--dark-text);
+        }
+        
+        .nav-tab.active {
+            color: var(--dark-text);
+            font-weight: 500;
+            border-bottom: 2px solid var(--primary-green);
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding: 24px 0;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        
+        .page-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .new-job-btn {
+            background-color: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+        
+        .new-job-btn:hover {
+            background-color: #00B874;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        
+        .section-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .view-all {
+            font-size: 12px;
+            color: var(--primary-green);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        /* Jobs Table */
+        .jobs-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .jobs-table th {
+            text-align: left;
+            padding: 12px 8px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--light-text);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .jobs-table td {
+            padding: 16px 8px;
+            font-size: 13px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .job-title {
+            font-weight: 500;
+            color: var(--dark-text);
+        }
+        
+        .job-meta {
+            font-size: 11px;
+            color: var(--light-text);
+            margin-top: 4px;
+        }
+        
+        .applicants-count {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+        }
+        
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 500;
+        }
+        
+        .status-active {
+            background-color: #F0FDF4;
+            color: #16A34A;
+        }
+        
+        .status-closed {
+            background-color: #FEE2E2;
+            color: #DC2626;
+        }
+        
+        .action-cell {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .table-btn {
+            background: none;
+            border: none;
+            color: var(--light-text);
+            cursor: pointer;
+            font-size: 12px;
+            padding: 6px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+        
+        .table-btn:hover {
+            background-color: var(--bg-color);
+            color: var(--dark-text);
+        }
+        
+        .table-btn.primary {
+            color: var(--primary-green);
+        }
+        
+        /* Candidates List */
+        .candidates-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .candidate-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        
+        .candidate-item:hover {
+            border-color: var(--primary-green);
+            box-shadow: 0 2px 8px rgba(0, 208, 132, 0.1);
+        }
+        
+        .candidate-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #E5E7EB;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light-text);
+            font-weight: 500;
+        }
+        
+        .candidate-info {
+            flex: 1;
+        }
+        
+        .candidate-name {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+        
+        .candidate-role {
+            font-size: 12px;
+            color: var(--light-text);
+            margin-bottom: 4px;
+        }
+        
+        .candidate-contact {
+            font-size: 11px;
+            color: var(--light-text);
+        }
+        
+        .candidate-score {
+            font-size: 14px;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 12px;
+            margin-right: 8px;
+        }
+        
+        .score-excellent {
+            background-color: #F0FDF4;
+            color: #16A34A;
+        }
+        
+        .score-good {
+            background-color: #EFF6FF;
+            color: #3B82F6;
+        }
+        
+        .candidate-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .action-btn {
+            background: none;
+            border: 1px solid var(--border-color);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .action-btn:hover {
+            background-color: var(--bg-color);
+            border-color: var(--primary-green);
+        }
+        
+        .action-btn.primary {
+            background-color: var(--primary-green);
+            color: white;
+            border-color: var(--primary-green);
+        }
+        
+        .action-btn.primary:hover {
+            background-color: #00B874;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 24px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: var(--light-text);
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 13px;
+            transition: all 0.2s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 2px rgba(0, 208, 132, 0.1);
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .nav-tabs {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">B</div>
+                    <div class="logo-text">Blurp</div>
+                </div>
+                
+                <div class="nav-tabs">
+                    <a href="index.html" class="nav-tab">Jobs</a>
+                    <a href="#" class="nav-tab">Candidates</a>
+                    <a href="dashboard.html" class="nav-tab active">Hiring Dashboard</a>
+                    <a href="myinterviews.html" class="nav-tab">My Interviews</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Hiring Dashboard</h1>
+                <button class="new-job-btn" id="newJobBtn">
+                    <i class="fas fa-plus"></i>
+                    Post New Job
+                </button>
+            </div>
+            
+            <div class="dashboard-grid">
+                <!-- Jobs Section -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <h2 class="section-title">Active Job Postings</h2>
+                        <a href="#" class="view-all">View All</a>
+                    </div>
+                    
+                    <table class="jobs-table">
+                        <thead>
+                            <tr>
+                                <th>Job Title</th>
+                                <th>Applicants</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="job-title">Loan Officer - Kenya</div>
+                                    <div class="job-meta">Nairobi • Full-time</div>
+                                </td>
+                                <td>
+                                    <div class="applicants-count">
+                                        <i class="fas fa-users"></i>
+                                        <span>24 applicants</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="status-badge status-active">Active</span>
+                                </td>
+                                <td>
+                                    <div class="action-cell">
+                                        <button class="table-btn primary">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="table-btn">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="job-title">Frontend Developer - Remote</div>
+                                    <div class="job-meta">Global • Full-time</div>
+                                </td>
+                                <td>
+                                    <div class="applicants-count">
+                                        <i class="fas fa-users"></i>
+                                        <span>18 applicants</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="status-badge status-active">Active</span>
+                                </td>
+                                <td>
+                                    <div class="action-cell">
+                                        <button class="table-btn primary">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="table-btn">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="job-title">Data Analyst</div>
+                                    <div class="job-meta">Nairobi • Full-time</div>
+                                </td>
+                                <td>
+                                    <div class="applicants-count">
+                                        <i class="fas fa-users"></i>
+                                        <span>22 applicants</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="status-badge status-closed">Closed</span>
+                                </td>
+                                <td>
+                                    <div class="action-cell">
+                                        <button class="table-btn primary">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="table-btn">
+                                            <i class="fas fa-redo"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Candidates Section -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <h2 class="section-title">Top Candidates</h2>
+                        <a href="#" class="view-all">View All</a>
+                    </div>
+                    
+                    <div class="candidates-list">
+                        <div class="candidate-item">
+                            <div class="candidate-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="candidate-info">
+                                <div class="candidate-name">Allan Kipchumba</div>
+                                <div class="candidate-role">Loan Officer Applicant</div>
+                                <div class="candidate-contact">allan.k@email.com • +254 712 345 678</div>
+                            </div>
+                            <div class="candidate-score score-excellent">92%</div>
+                            <div class="candidate-actions">
+                                <button class="action-btn primary transcript-btn" data-candidate="Allan Kipchumba">
+                                    Transcript
+                                </button>
+                                <button class="action-btn contact-btn" data-candidate="Allan Kipchumba">
+                                    Contact
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="candidate-item">
+                            <div class="candidate-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="candidate-info">
+                                <div class="candidate-name">Sarah Wanjiku</div>
+                                <div class="candidate-role">Frontend Developer</div>
+                                <div class="candidate-contact">sarah.w@email.com • +254 723 456 789</div>
+                            </div>
+                            <div class="candidate-score score-excellent">94%</div>
+                            <div class="candidate-actions">
+                                <button class="action-btn primary transcript-btn" data-candidate="Sarah Wanjiku">
+                                    Transcript
+                                </button>
+                                <button class="action-btn contact-btn" data-candidate="Sarah Wanjiku">
+                                    Contact
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="candidate-item">
+                            <div class="candidate-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="candidate-info">
+                                <div class="candidate-name">James Omondi</div>
+                                <div class="candidate-role">Data Analyst</div>
+                                <div class="candidate-contact">james.o@email.com • +254 734 567 890</div>
+                            </div>
+                            <div class="candidate-score score-good">87%</div>
+                            <div class="candidate-actions">
+                                <button class="action-btn primary transcript-btn" data-candidate="James Omondi">
+                                    Transcript
+                                </button>
+                                <button class="action-btn contact-btn" data-candidate="James Omondi">
+                                    Contact
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- New Job Modal -->
+    <div class="modal" id="newJobModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Post New Job</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            
+            <form id="newJobForm">
+                <div class="form-group">
+                    <label class="form-label">Job Title</label>
+                    <input type="text" class="form-input" placeholder="e.g. Frontend Developer" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Location</label>
+                    <input type="text" class="form-input" placeholder="e.g. Nairobi, Kenya or Remote" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Job Type</label>
+                    <select class="form-input" required>
+                        <option value="">Select job type</option>
+                        <option value="full-time">Full-time</option>
+                        <option value="part-time">Part-time</option>
+                        <option value="contract">Contract</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Job Description</label>
+                    <textarea class="form-input" rows="4" placeholder="Describe the role and requirements..." required></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="action-btn" id="cancelJobBtn">Cancel</button>
+                    <button type="submit" class="action-btn primary">Post Job</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Modal functionality
+        const newJobBtn = document.getElementById('newJobBtn');
+        const newJobModal = document.getElementById('newJobModal');
+        const closeModal = document.getElementById('closeModal');
+        const cancelJobBtn = document.getElementById('cancelJobBtn');
+        const newJobForm = document.getElementById('newJobForm');
+        
+        newJobBtn.addEventListener('click', () => {
+            newJobModal.style.display = 'flex';
+        });
+        
+        closeModal.addEventListener('click', () => {
+            newJobModal.style.display = 'none';
+        });
+        
+        cancelJobBtn.addEventListener('click', () => {
+            newJobModal.style.display = 'none';
+        });
+        
+        newJobForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Job posted successfully!');
+            newJobModal.style.display = 'none';
+            newJobForm.reset();
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === newJobModal) {
+                newJobModal.style.display = 'none';
+            }
+        });
+        
+        // Transcript and Contact buttons
+        document.querySelectorAll('.transcript-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const candidate = this.getAttribute('data-candidate');
+                alert(`Showing transcript for ${candidate}\n\nFull interview transcript with AI analysis would be displayed here.`);
+            });
+        });
+        
+        document.querySelectorAll('.contact-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const candidate = this.getAttribute('data-candidate');
+                alert(`Contact options for ${candidate}\n\nEmail: ${candidate.toLowerCase().replace(' ', '.')}@email.com\nPhone: +254 XXX XXX XXX`);
+            });
+        });
+        
+        // Create placeholder pages for the demo
+        function createPlaceholderPage(filename, title) {
+            const content = `<!DOCTYPE html>
+            <html lang="en">
+            <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <title>${title} - Blurp</title>
+                <style>
+                    body { 
+                        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; 
+                        padding: 40px; 
+                        text-align: center; 
+                        background-color: #F9FAFB;
+                        color: #1A1D29;
+                    }
+                    h1 { margin-bottom: 20px; }
+                    a { 
+                        color: #00D084; 
+                        text-decoration: none;
+                        font-weight: 500;
+                    }
+                    .container {
+                        max-width: 600px;
+                        margin: 0 auto;
+                        background: white;
+                        padding: 40px;
+                        border-radius: 12px;
+                        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+                    }
+                </style>
+            </head>
+            <body>
+                <div class="container">
+                    <h1>${title}</h1>
+                    <p>This is a placeholder page for the Blurp demo.</p>
+                    <p><a href="dashboard.html">← Back to Hiring Dashboard</a></p>
+                </div>
+            </body>
+            </html>`;
+            
+            // In a real implementation, you would save this as a file
+            console.log(`Placeholder page created: ${filename} - ${title}`);
+        }
+        
+        // Create the placeholder pages
+        createPlaceholderPage('index.html', 'Jobs');
+        createPlaceholderPage('myinterviews.html', 'My Interviews');
+    </script>
+</body>
+</html>

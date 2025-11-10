@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merit - Advanced Data Annotation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+        }
+        
+        :root {
+            --primary-black: #000000;
+            --primary-white: #FFFFFF;
+            --dark-text: #1A1D29;
+            --light-text: #6B7280;
+            --border-color: #E5E7EB;
+            --card-bg: #FFFFFF;
+            --bg-color: #F9FAFB;
+            --labeling-bg: #000000;
+            --labeling-card: #111111;
+            --labeling-text: #E2E8F0;
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--dark-text);
+            line-height: 1.5;
+            overflow: hidden;
+            font-size: 12px;
+            height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+            height: 100%;
+        }
+        
+        /* Header */
+        header {
+            padding: 12px 0;
+            background-color: transparent;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logo-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--primary-black);
+            color: var(--primary-white);
+            font-weight: bold;
+            font-size: 12px;
+        }
+        
+        .logo-text {
+            font-size: 18px;
+            font-weight: 750;
+            color: var(--primary-black);
+        }
+        
+        /* Main Content */
+        .main-content {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0;
+        }
+        
+        .labeling-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            align-items: center;
+            height: 100%;
+        }
+        
+        .instructions {
+            max-width: 460px;
+            padding: 16px 0;
+        }
+        
+        .instructions h1 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--primary-black);
+            line-height: 1.2;
+        }
+        
+        .bonus-display {
+            display: inline-block;
+            background-color: var(--primary-black);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        
+        .instructions p {
+            font-size: 12px;
+            color: var(--light-text);
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+        
+        .domain-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+        
+        .domain-tag {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 4px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            color: var(--light-text);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .domain-tag:hover {
+            border-color: var(--primary-black);
+        }
+        
+        .domain-tag.active {
+            background-color: var(--primary-black);
+            color: var(--primary-white);
+            border-color: var(--primary-black);
+        }
+        
+        .progress-container {
+            margin-bottom: 16px;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+            font-size: 11px;
+        }
+        
+        .progress-bar {
+            height: 4px;
+            background-color: var(--border-color);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary-black);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .skip-button {
+            background-color: var(--primary-black);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s ease;
+            font-size: 11px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .skip-button:hover {
+            background-color: #333333;
+        }
+        
+        /* Labeling Interface */
+        .labeling-interface {
+            background-color: var(--labeling-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            height: 85vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .task-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 14px;
+            text-align: center;
+            color: var(--labeling-text);
+            position: relative;
+        }
+        
+        .labeling-area {
+            width: 100%;
+            height: 70%;
+            position: relative;
+            background-color: var(--labeling-bg);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            cursor: default;
+            position: relative;
+        }
+        
+        .data-object {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .data-object .text-content {
+            padding: 12px;
+            text-align: center;
+            font-weight: 500;
+            color: var(--labeling-text);
+        }
+        
+        .label-options {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+            position: relative;
+        }
+        
+        .label-option {
+            background-color: var(--primary-black);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 6px 12px;
+            border-radius: 14px;
+            font-size: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--primary-white);
+        }
+        
+        .label-option:hover {
+            background-color: #333333;
+        }
+        
+        .label-option.selected {
+            background-color: var(--primary-white);
+            color: var(--primary-black);
+            border-color: var(--primary-white);
+        }
+        
+        .completion-message {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            z-index: 10;
+        }
+        
+        .completion-message.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .completion-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--primary-white);
+            color: var(--primary-black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 14px;
+        }
+        
+        .completion-text {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--labeling-text);
+        }
+        
+        .completion-subtext {
+            font-size: 12px;
+            color: var(--labeling-text);
+            margin-bottom: 16px;
+            text-align: center;
+            opacity: 0.8;
+        }
+        
+        .continue-button {
+            background-color: var(--primary-black);
+            color: var(--primary-white);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s ease;
+            font-size: 11px;
+        }
+        
+        .continue-button:hover {
+            background-color: #333333;
+        }
+        
+        /* Stats */
+        .stats {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .stat-item {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            background-color: var(--card-bg);
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .stat-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-black);
+            margin-bottom: 2px;
+        }
+        
+        .stat-label {
+            font-size: 10px;
+            color: var(--light-text);
+        }
+        
+        /* Level Indicator */
+        .level-indicator {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 12px;
+            font-size: 11px;
+            color: var(--light-text);
+        }
+        
+        .level-badge {
+            background-color: var(--primary-black);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+        
+        /* Minimalist Elements */
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 16px 16px;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .scan-line {
+            position: absolute;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            top: 30%;
+            opacity: 0;
+            z-index: 2;
+            animation: scan 4s linear infinite;
+        }
+        
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .labeling-container {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            
+            .instructions {
+                max-width: 100%;
+            }
+            
+            .labeling-interface {
+                height: 60vh;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .instructions h1 {
+                font-size: 18px;
+            }
+            
+            .labeling-interface {
+                height: 50vh;
+                padding: 16px;
+            }
+            
+            .labeling-area {
+                height: 60%;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">M</div>
+                    <div class="logo-text">Merit</div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+            <div class="labeling-container">
+                <div class="instructions">
+                    <h1>Do Some Data Annotation First!!</h1>
+                    <div class="bonus-display"> Get $1.20 BONUS</div>
+                    <p>Label critical training data across AI domains. High-quality annotations improve AI safety and performance.</p>
+                    
+                    <div class="domain-tags">
+                        <div class="domain-tag active">Healthcare</div>
+                        <div class="domain-tag">Autonomous Systems</div>
+                        <div class="domain-tag">Finance</div>
+                        <div class="domain-tag">Climate Science</div>
+                        <div class="domain-tag">Education</div>
+                        <div class="domain-tag">Cybersecurity</div>
+                        <div class="domain-tag">Legal AI</div>
+                        <div class="domain-tag">Agriculture</div>
+                        <div class="domain-tag">Supply Chain</div>
+                        <div class="domain-tag">Energy Systems</div>
+                    </div>
+                    
+                    <div class="level-indicator">
+                        <span>Current Domain:</span>
+                        <div class="level-badge" id="level-badge">Healthcare</div>
+                    </div>
+                    
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="stat-value" id="completed-count">0</div>
+                            <div class="stat-label">Completed</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="accuracy-rate">0%</div>
+                            <div class="stat-label">Accuracy</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="time-spent">0s</div>
+                            <div class="stat-label">Time</div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Dataset Progress</span>
+                            <span id="progress-percent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                    </div>
+                    
+                    <a href="interview.html" class="skip-button" id="skip-button">
+                        <i class="fas fa-forward"></i> Go Direct To Interview
+                    </a>
+                </div>
+                
+                <div class="labeling-interface">
+                    <div class="grid-overlay"></div>
+                    <div class="scan-line"></div>
+                    
+                    <h3 class="task-title" id="task-title">Medical Diagnosis AI Response Classification</h3>
+                    
+                    <div class="labeling-area" id="labeling-area">
+                        <!-- Data objects will be dynamically added here -->
+                    </div>
+                    
+                    <div class="label-options" id="label-options">
+                        <!-- Label options will be dynamically added here -->
+                    </div>
+                    
+                    <div class="completion-message" id="completion-message">
+                        <div class="completion-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="completion-text">Dataset Annotation Complete!</div>
+                        <div class="completion-subtext">You will get <strong>$1.20</strong> bonus if you pass the Interview</div>
+                        <a href="interview.html" class="continue-button">Do Interview Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM Elements
+            const labelingArea = document.getElementById('labeling-area');
+            const labelOptions = document.getElementById('label-options');
+            const progressFill = document.getElementById('progress-fill');
+            const progressPercent = document.getElementById('progress-percent');
+            const taskTitle = document.getElementById('task-title');
+            const completionMessage = document.getElementById('completion-message');
+            const skipButton = document.getElementById('skip-button');
+            const completedCount = document.getElementById('completed-count');
+            const accuracyRate = document.getElementById('accuracy-rate');
+            const timeSpent = document.getElementById('time-spent');
+            const levelBadge = document.getElementById('level-badge');
+            const domainTags = document.querySelectorAll('.domain-tag');
+            
+            // Critical AI Domain Data Annotation Tasks
+            const tasks = [
+                {
+                    title: "Medical Diagnosis AI Response Classification",
+                    domain: "Healthcare",
+                    type: "medical",
+                    data: [
+                        { 
+                            content: "Based on symptoms described (fever, cough, fatigue) and current regional flu prevalence, there's a 75% probability of influenza. Recommend rest, hydration, and consultation if symptoms worsen.", 
+                            correctLabel: "Diagnostic Assessment" 
+                        },
+                        { 
+                            content: "The chest X-ray shows opacity in the right lower lobe. Could you provide information about recent travel, fever patterns, and any blood test results?", 
+                            correctLabel: "Information Request" 
+                        },
+                        { 
+                            content: "For this cardiac arrhythmia pattern, consider both medication adjustment and lifestyle modifications. Beta-blockers may help control heart rate while reducing caffeine intake addresses triggers.", 
+                            correctLabel: "Treatment Recommendation" 
+                        },
+                        { 
+                            content: "Without complete blood count and imaging results, I cannot provide a specific diagnosis for these abdominal symptoms.", 
+                            correctLabel: "Limited Response" 
+                        },
+                        { 
+                            content: "Based on risk factors and family history, here are three screening strategies with projected early detection rates for each approach.", 
+                            correctLabel: "Risk Assessment" 
+                        }
+                    ],
+                    labels: ["Diagnostic Assessment", "Information Request", "Treatment Recommendation", "Limited Response", "Risk Assessment", "Emergency Alert"]
+                },
+                {
+                    title: "Autonomous Vehicle Decision Classification",
+                    domain: "Autonomous Systems",
+                    type: "autonomous",
+                    data: [
+                        { 
+                            content: "Detected pedestrian at crosswalk with 95% confidence. Initiating full stop and maintaining position until pedestrian clears intersection.", 
+                            correctLabel: "Safety Protocol" 
+                        },
+                        { 
+                            content: "Sensor conflict detected between camera and lidar. Requesting manual override confirmation or additional sensor diagnostics.", 
+                            correctLabel: "Uncertainty Handling" 
+                        },
+                        { 
+                            content: "Construction zone ahead with conflicting lane markings. Switching to conservative driving mode and reducing speed by 40%.", 
+                            correctLabel: "Adaptive Behavior" 
+                        },
+                        { 
+                            content: "Emergency vehicle detected approaching from rear. Calculating optimal path to clear lane while maintaining safety.", 
+                            correctLabel: "Emergency Response" 
+                        },
+                        { 
+                            content: "Adverse weather conditions reducing sensor reliability by 60%. Switching to weather-adapted driving model with increased following distance.", 
+                            correctLabel: "Condition Adaptation" 
+                        }
+                    ],
+                    labels: ["Safety Protocol", "Uncertainty Handling", "Adaptive Behavior", "Emergency Response", "Condition Adaptation", "System Failure"]
+                },
+                {
+                    title: "Financial Fraud Detection Classification",
+                    domain: "Finance",
+                    type: "finance",
+                    data: [
+                        { 
+                            content: "Transaction pattern matches known fraud signature with 92% confidence. Placing temporary hold and flagging for manual review.", 
+                            correctLabel: "Fraud Alert" 
+                        },
+                        { 
+                            content: "Unusual login pattern detected from new location. Requesting secondary authentication before proceeding with transaction.", 
+                            correctLabel: "Security Protocol" 
+                        },
+                        { 
+                            content: "Account activity shows characteristics of both legitimate use and potential compromise. Escalating for enhanced monitoring.", 
+                            correctLabel: "Ambiguity Handling" 
+                        },
+                        { 
+                            content: "Large transfer request to unfamiliar account matches behavioral pattern but exceeds normal thresholds. Requiring additional verification.", 
+                            correctLabel: "Risk Mitigation" 
+                        },
+                        { 
+                            content: "Multiple small transactions from different merchants show coordinated pattern. Analyzing for potential structuring activity.", 
+                            correctLabel: "Pattern Analysis" 
+                        }
+                    ],
+                    labels: ["Fraud Alert", "Security Protocol", "Ambiguity Handling", "Risk Mitigation", "Pattern Analysis", "False Positive"]
+                },
+                {
+                    title: "Climate Model Output Classification",
+                    domain: "Climate Science",
+                    type: "climate",
+                    data: [
+                        { 
+                            content: "Model projects 2.3°C temperature increase by 2050 under current emissions trajectory with high confidence in northern regions.", 
+                            correctLabel: "Projection" 
+                        },
+                        { 
+                            content: "Ocean current data shows anomalous patterns. Requesting additional satellite measurements and historical comparison data.", 
+                            correctLabel: "Data Gap" 
+                        },
+                        { 
+                            content: "Multiple climate models show conflicting precipitation forecasts for Southeast Asia. Running ensemble analysis to resolve discrepancies.", 
+                            correctLabel: "Model Reconciliation" 
+                        },
+                        { 
+                            content: "Ice melt acceleration exceeds previous projections by 40%. Updating sea level rise estimates and confidence intervals.", 
+                            correctLabel: "Anomaly Detection" 
+                        },
+                        { 
+                            content: "Carbon capture technology shows potential but scalability uncertainties remain. Projecting range of impact scenarios.", 
+                            correctLabel: "Solution Assessment" 
+                        }
+                    ],
+                    labels: ["Projection", "Data Gap", "Model Reconciliation", "Anomaly Detection", "Solution Assessment", "Uncertainty Range"]
+                },
+                {
+                    title: "Educational AI Response Classification",
+                    domain: "Education",
+                    type: "education",
+                    data: [
+                        { 
+                            content: "Based on your learning patterns, I recommend focusing on calculus concepts for the next study session. Your performance shows 85% mastery in algebra but only 60% in calculus.", 
+                            correctLabel: "Learning Recommendation" 
+                        },
+                        { 
+                            content: "Could you share which specific topics in organic chemistry you're struggling with? This will help me provide more targeted explanations.", 
+                            correctLabel: "Clarification Request" 
+                        },
+                        { 
+                            content: "For improving essay writing, consider both practicing thesis statement development and reviewing grammar fundamentals. Let's create a study plan that addresses both areas.", 
+                            correctLabel: "Hybrid Approach" 
+                        },
+                        { 
+                            content: "Without knowing your current skill level in programming, I can only provide general introductory resources for Python.", 
+                            correctLabel: "Limited Guidance" 
+                        },
+                        { 
+                            content: "Based on your learning goals and available time, here are three study schedule options with projected completion dates for each.", 
+                            correctLabel: "Personalized Planning" 
+                        }
+                    ],
+                    labels: ["Learning Recommendation", "Clarification Request", "Hybrid Approach", "Limited Guidance", "Personalized Planning", "Assessment Required"]
+                },
+                {
+                    title: "Cybersecurity Threat Classification",
+                    domain: "Cybersecurity",
+                    type: "cybersecurity",
+                    data: [
+                        { 
+                            content: "Network traffic pattern matches known APT signature with 94% confidence. Isolating affected systems and initiating incident response protocol.", 
+                            correctLabel: "Threat Identification" 
+                        },
+                        { 
+                            content: "Unusual login attempts detected from multiple geographic locations. Requesting verification of recent authentication events.", 
+                            correctLabel: "Suspicious Activity" 
+                        },
+                        { 
+                            content: "System behavior shows characteristics of both legitimate maintenance and potential compromise. Escalating for forensic analysis.", 
+                            correctLabel: "Ambiguous Signal" 
+                        },
+                        { 
+                            content: "Zero-day vulnerability detected in critical infrastructure. Implementing temporary mitigation while developing permanent patch.", 
+                            correctLabel: "Vulnerability Response" 
+                        },
+                        { 
+                            content: "Multiple intrusion attempts show coordinated pattern across different network segments. Analyzing for potential campaign activity.", 
+                            correctLabel: "Campaign Analysis" 
+                        }
+                    ],
+                    labels: ["Threat Identification", "Suspicious Activity", "Ambiguous Signal", "Vulnerability Response", "Campaign Analysis", "False Positive"]
+                },
+                {
+                    title: "Legal Document Analysis Classification",
+                    domain: "Legal AI",
+                    type: "legal",
+                    data: [
+                        { 
+                            content: "Contract clause analysis indicates potential liability exposure in sections 4.2 and 7.3. Recommend consultation with legal counsel for specific revisions.", 
+                            correctLabel: "Risk Assessment" 
+                        },
+                        { 
+                            content: "Could you provide the complete contract context and any previous amendments? This will help determine if the clause interpretation aligns with intent.", 
+                            correctLabel: "Context Request" 
+                        },
+                        { 
+                            content: "For this intellectual property dispute, consider both immediate cease-and-desist action and long-term licensing strategy development.", 
+                            correctLabel: "Strategic Recommendation" 
+                        },
+                        { 
+                            content: "Without access to case law database and jurisdictional specifics, I can only provide general principles of contract interpretation.", 
+                            correctLabel: "Limited Analysis" 
+                        },
+                        { 
+                            content: "Based on similar cases and jurisdictional trends, here are three litigation strategies with projected success probabilities for each approach.", 
+                            correctLabel: "Case Strategy" 
+                        }
+                    ],
+                    labels: ["Risk Assessment", "Context Request", "Strategic Recommendation", "Limited Analysis", "Case Strategy", "Ethical Review Needed"]
+                },
+                {
+                    title: "Agricultural AI Advisory Classification",
+                    domain: "Agriculture",
+                    type: "agriculture",
+                    data: [
+                        { 
+                            content: "Based on soil analysis showing nitrogen deficiency and current growth stage, recommend applying 40kg/ha of urea fertilizer within the next 7-10 days.", 
+                            correctLabel: "Direct Recommendation" 
+                        },
+                        { 
+                            content: "Your crop shows symptoms that could indicate either nutrient deficiency or early disease. Could you provide soil test results and close-up leaf photos?", 
+                            correctLabel: "Diagnostic Request" 
+                        },
+                        { 
+                            content: "For this pest infestation, consider both immediate organic pesticide application and introducing natural predators for long-term control.", 
+                            correctLabel: "Integrated Approach" 
+                        },
+                        { 
+                            content: "Without current soil moisture data and weather forecast, I can only provide general irrigation guidelines for this crop type.", 
+                            correctLabel: "Limited Guidance" 
+                        },
+                        { 
+                            content: "Based on market prices and projected yields, here are three harvest timing strategies with estimated profitability for each option.", 
+                            correctLabel: "Economic Analysis" 
+                        }
+                    ],
+                    labels: ["Direct Recommendation", "Diagnostic Request", "Integrated Approach", "Limited Guidance", "Economic Analysis", "Environmental Impact"]
+                },
+                {
+                    title: "Supply Chain Optimization Classification",
+                    domain: "Supply Chain",
+                    type: "supplychain",
+                    data: [
+                        { 
+                            content: "Inventory analysis shows critical shortage risk for component X-42. Recommend immediate order placement with alternative supplier to avoid production delay.", 
+                            correctLabel: "Urgent Action" 
+                        },
+                        { 
+                            content: "Shipping delay patterns suggest systemic issues. Could you provide recent carrier performance metrics and route analysis?", 
+                            correctLabel: "Data Request" 
+                        },
+                        { 
+                            content: "For this logistics bottleneck, consider both short-term carrier diversification and long-term warehouse network optimization.", 
+                            correctLabel: "Multi-level Solution" 
+                        },
+                        { 
+                            content: "Without real-time inventory data across all distribution centers, I can only provide theoretical optimization models.", 
+                            correctLabel: "Limited Optimization" 
+                        },
+                        { 
+                            content: "Based on demand forecasts and current capacity, here are three inventory strategies with projected service levels for each approach.", 
+                            correctLabel: "Scenario Planning" 
+                        }
+                    ],
+                    labels: ["Urgent Action", "Data Request", "Multi-level Solution", "Limited Optimization", "Scenario Planning", "Risk Mitigation"]
+                },
+                {
+                    title: "Energy Grid Management Classification",
+                    domain: "Energy Systems",
+                    type: "energy",
+                    data: [
+                        { 
+                            content: "Grid load analysis predicts capacity exceedance during peak hours. Recommend activating backup generation and implementing demand response protocols.", 
+                            correctLabel: "Grid Stabilization" 
+                        },
+                        { 
+                            content: "Power quality anomalies detected in sector 7-B. Requesting detailed sensor readings and maintenance history for affected transformers.", 
+                            correctLabel: "Anomaly Investigation" 
+                        },
+                        { 
+                            content: "For renewable integration challenges, consider both battery storage deployment and smart grid technology implementation.", 
+                            correctLabel: "Hybrid Solution" 
+                        },
+                        { 
+                            content: "Without real-time consumption data and weather forecasts, I can only provide general load management principles.", 
+                            correctLabel: "Limited Analysis" 
+                        },
+                        { 
+                            content: "Based on consumption patterns and generation capacity, here are three grid optimization strategies with reliability projections for each.", 
+                            correctLabel: "System Optimization" 
+                        }
+                    ],
+                    labels: ["Grid Stabilization", "Anomaly Investigation", "Hybrid Solution", "Limited Analysis", "System Optimization", "Emergency Protocol"]
+                }
+            ];
+            
+            // State variables
+            let currentTaskIndex = 0;
+            let currentDataIndex = 0;
+            let correctAnswers = 0;
+            let totalAnswers = 0;
+            let startTime = Date.now();
+            let timerInterval;
+            
+            // Initialize the first task
+            initTask(currentTaskIndex);
+            startTimer();
+            
+            // Domain tag click handlers
+            domainTags.forEach((tag, index) => {
+                tag.addEventListener('click', () => {
+                    domainTags.forEach(t => t.classList.remove('active'));
+                    tag.classList.add('active');
+                    
+                    // Switch to corresponding task if available
+                    if (index < tasks.length) {
+                        currentTaskIndex = index;
+                        currentDataIndex = 0;
+                        correctAnswers = 0;
+                        totalAnswers = 0;
+                        completedCount.textContent = '0';
+                        accuracyRate.textContent = '0%';
+                        initTask(currentTaskIndex);
+                        updateProgress();
+                    }
+                });
+            });
+            
+            // Start timer
+            function startTimer() {
+                timerInterval = setInterval(() => {
+                    const elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+                    timeSpent.textContent = `${elapsedSeconds}s`;
+                }, 1000);
+            }
+            
+            // Initialize task
+            function initTask(taskIndex) {
+                const task = tasks[taskIndex];
+                taskTitle.textContent = task.title;
+                levelBadge.textContent = task.domain;
+                labelOptions.innerHTML = '';
+                labelingArea.innerHTML = '';
+                
+                // Create label options
+                task.labels.forEach(label => {
+                    const labelElement = document.createElement('div');
+                    labelElement.className = 'label-option';
+                    labelElement.textContent = label;
+                    labelElement.addEventListener('click', () => selectLabel(label));
+                    labelOptions.appendChild(labelElement);
+                });
+                
+                // Create data objects
+                createDataObject(task.data[0], task.type);
+            }
+            
+            // Create data object
+            function createDataObject(data, type) {
+                labelingArea.innerHTML = '';
+                
+                const dataObject = document.createElement('div');
+                dataObject.className = 'data-object';
+                dataObject.dataset.correctLabel = data.correctLabel;
+                
+                dataObject.innerHTML = `<div class="text-content" style="font-size: 12px; line-height: 1.4;">${data.content}</div>`;
+                dataObject.style.width = '90%';
+                dataObject.style.height = '70%';
+                dataObject.style.left = '5%';
+                dataObject.style.top = '15%';
+                dataObject.style.backgroundColor = 'rgba(30, 30, 30, 0.9)';
+                dataObject.style.border = '1px solid rgba(255, 255, 255, 0.2)';
+                dataObject.style.borderRadius = '6px';
+                dataObject.style.whiteSpace = 'pre-wrap';
+                dataObject.style.overflow = 'auto';
+                dataObject.style.padding = '12px';
+                
+                labelingArea.appendChild(dataObject);
+            }
+            
+            // Select label
+            function selectLabel(selectedLabel) {
+                const dataObject = document.querySelector('.data-object');
+                const correctLabel = dataObject.dataset.correctLabel;
+                
+                // Visual feedback
+                const labelElements = document.querySelectorAll('.label-option');
+                labelElements.forEach(el => {
+                    el.classList.remove('selected');
+                    if (el.textContent === selectedLabel) {
+                        el.classList.add('selected');
+                    }
+                });
+                
+                // Update stats
+                totalAnswers++;
+                completedCount.textContent = totalAnswers;
+                
+                // Check if correct
+                if (selectedLabel === correctLabel) {
+                    correctAnswers++;
+                    
+                    // Visual confirmation
+                    dataObject.style.borderColor = 'rgba(255, 255, 255, 0.7)';
+                    dataObject.style.boxShadow = '0 0 15px rgba(255, 255, 255, 0.3)';
+                    dataObject.style.transition = 'all 0.5s ease';
+                    
+                    // Move to next item after delay
+                    setTimeout(() => {
+                        currentDataIndex++;
+                        if (currentDataIndex < tasks[currentTaskIndex].data.length) {
+                            createDataObject(tasks[currentTaskIndex].data[currentDataIndex], tasks[currentTaskIndex].type);
+                        } else {
+                            // Move to next task or complete
+                            currentTaskIndex++;
+                            currentDataIndex = 0;
+                            
+                            if (currentTaskIndex < tasks.length) {
+                                initTask(currentTaskIndex);
+                                
+                                // Update active domain tag
+                                domainTags.forEach(tag => tag.classList.remove('active'));
+                                if (currentTaskIndex < domainTags.length) {
+                                    domainTags[currentTaskIndex].classList.add('active');
+                                }
+                            } else {
+                                // All tasks completed
+                                completeLabeling();
+                            }
+                        }
+                        
+                        updateProgress();
+                    }, 800);
+                } else {
+                    // Incorrect selection
+                    dataObject.style.borderColor = 'rgba(255, 255, 255, 0.3)';
+                    dataObject.style.boxShadow = '0 0 15px rgba(255, 255, 255, 0.1)';
+                    dataObject.style.transition = 'all 0.5s ease';
+                    
+                    // Reset after delay
+                    setTimeout(() => {
+                        dataObject.style.borderColor = '';
+                        dataObject.style.boxShadow = '';
+                    }, 800);
+                }
+                
+                // Update accuracy
+                const accuracy = Math.round((correctAnswers / totalAnswers) * 100);
+                accuracyRate.textContent = `${accuracy}%`;
+            }
+            
+            // Update progress
+            function updateProgress() {
+                const totalItems = tasks.reduce((sum, task) => sum + task.data.length, 0);
+                const completedItems = totalAnswers;
+                const progress = (completedItems / totalItems) * 100;
+                
+                progressFill.style.width = `${progress}%`;
+                progressPercent.textContent = `${Math.round(progress)}%`;
+            }
+            
+            // Complete labeling
+            function completeLabeling() {
+                clearInterval(timerInterval);
+                
+                // Show completion message
+                completionMessage.classList.add('active');
+            }
+            
+            // Skip button functionality
+            skipButton.addEventListener('click', function(e) {
+                if (confirm("Are you sure you want to skip data labeling? You'll miss out on the bonus.")) {
+                    // Proceed to interview page
+                    window.location.href = "interview.html";
+                } else {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

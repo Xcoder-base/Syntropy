@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blurp - My Interviews</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        :root {
+            --primary-green: #00D084;
+            --dark-text: #1A1D29;
+            --light-text: #6B7280;
+            --border-color: #E5E7EB;
+            --card-bg: #FFFFFF;
+            --bg-color: #F9FAFB;
+            --blue-accent: #3B82F6;
+            --warning: #F59E0B;
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--dark-text);
+            line-height: 1.4;
+            font-size: 13px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            width: 32px;
+            height: 24px;
+            border-radius: 4px;
+            overflow: hidden;
+            background-color: var(--primary-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .logo-text {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark-text);
+        }
+        
+        .location {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--light-text);
+            font-size: 12px;
+        }
+        
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .hiring-dashboard-btn {
+            background-color: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 12px;
+            transition: all 0.2s ease;
+        }
+        
+        .hiring-dashboard-btn:hover {
+            background-color: #00B874;
+            transform: translateY(-1px);
+        }
+        
+        .profile-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #E5E7EB;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light-text);
+            font-weight: 500;
+            overflow: hidden;
+        }
+        
+        .header-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: var(--bg-color);
+            border-radius: 6px;
+            padding: 6px 12px;
+            width: 240px;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+        
+        .search-bar:focus-within {
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 2px rgba(0, 208, 132, 0.1);
+        }
+        
+        .search-bar input {
+            border: none;
+            background: transparent;
+            width: 100%;
+            padding: 4px 8px;
+            font-size: 12px;
+            outline: none;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-tab {
+            font-size: 12px;
+            color: var(--light-text);
+            text-decoration: none;
+            padding: 6px 0;
+            position: relative;
+            transition: color 0.2s ease;
+        }
+        
+        .nav-tab:hover {
+            color: var(--dark-text);
+        }
+        
+        .nav-tab.active {
+            color: var(--dark-text);
+            font-weight: 500;
+        }
+        
+        .nav-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -13px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-green);
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding: 24px 0;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .page-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .stat-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark-text);
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: var(--light-text);
+        }
+        
+        .stat-change {
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .stat-change.positive {
+            color: var(--primary-green);
+        }
+        
+        .stat-change.negative {
+            color: #EF4444;
+        }
+        
+        .interviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+        
+        .interview-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid var(--border-color);
+        }
+        
+        .interview-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+        }
+        
+        .interview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        
+        .interview-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .interview-meta {
+            font-size: 11px;
+            color: var(--light-text);
+            display: flex;
+            gap: 12px;
+        }
+        
+        .interview-status {
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+        
+        .status-completed {
+            background-color: #F0FDF4;
+            color: #16A34A;
+        }
+        
+        .status-pending {
+            background-color: #FEF7CD;
+            color: #D97706;
+        }
+        
+        .status-failed {
+            background-color: #FEE2E2;
+            color: #DC2626;
+        }
+        
+        .score-display {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        
+        .score-value {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .score-label {
+            font-size: 11px;
+            color: var(--light-text);
+        }
+        
+        .score-excellent {
+            color: var(--primary-green);
+        }
+        
+        .score-good {
+            color: #3B82F6;
+        }
+        
+        .score-average {
+            color: #F59E0B;
+        }
+        
+        .score-poor {
+            color: #EF4444;
+        }
+        
+        .analysis-breakdown {
+            margin-bottom: 16px;
+        }
+        
+        .breakdown-title {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .breakdown-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+        
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+        }
+        
+        .breakdown-label {
+            color: var(--light-text);
+        }
+        
+        .breakdown-value {
+            font-weight: 500;
+        }
+        
+        .interview-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+        }
+        
+        .action-btn {
+            background-color: var(--dark-text);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s ease;
+            flex: 1;
+            text-align: center;
+        }
+        
+        .action-btn:hover {
+            background-color: #0F172A;
+            transform: translateY(-1px);
+        }
+        
+        .action-btn.primary {
+            background-color: var(--primary-green);
+        }
+        
+        .action-btn.primary:hover {
+            background-color: #00B874;
+        }
+        
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px 20px;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            border: 1px dashed var(--border-color);
+        }
+        
+        .empty-icon {
+            font-size: 48px;
+            color: var(--light-text);
+            margin-bottom: 16px;
+        }
+        
+        .empty-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--dark-text);
+        }
+        
+        .empty-description {
+            font-size: 13px;
+            color: var(--light-text);
+            margin-bottom: 20px;
+        }
+        
+        .empty-action {
+            background-color: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s ease;
+        }
+        
+        .empty-action:hover {
+            background-color: #00B874;
+            transform: translateY(-1px);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stats-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .interviews-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-top, .header-bottom {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+            
+            .search-bar {
+                width: 100%;
+                order: 3;
+            }
+            
+            .nav-tabs {
+                overflow-x: auto;
+                padding-bottom: 4px;
+            }
+            
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .interviews-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo-section">
+                    <div class="logo">
+                        <div class="logo-icon">B</div>
+                        <div class="logo-text">Blurp</div>
+                    </div>
+                    <div class="location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Nairobi, Kenya</span>
+                    </div>
+                </div>
+                
+                <div class="profile-section">
+                    <a href="dashboard.html" class="hiring-dashboard-btn">Hiring Dashboard</a>
+                    <div class="profile-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="header-bottom">
+                <div class="search-bar">
+                    <i class="fas fa-search" style="font-size: 12px;"></i>
+                    <input type="text" placeholder="Search interviews...">
+                </div>
+                
+                <div class="nav-tabs">
+                    <a href="index.html" class="nav-tab">Recommended</a>
+                    <a href="#" class="nav-tab">Trending</a>
+                    <a href="#" class="nav-tab">Most Pay</a>
+                    <a href="#" class="nav-tab">New</a>
+                    <a href="myinterviews.html" class="nav-tab active">My Interviews</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">My Interviews</h1>
+                <div class="search-bar" style="width: 200px;">
+                    <i class="fas fa-filter" style="font-size: 12px;"></i>
+                    <input type="text" placeholder="Filter interviews...">
+                </div>
+            </div>
+            
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Total Interviews</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>+2 from last month</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-value">87%</div>
+                    <div class="stat-label">Average Score</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>+5% improvement</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-value">8</div>
+                    <div class="stat-label">Completed</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>+3 from last month</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-value">4</div>
+                    <div class="stat-label">Pending Review</div>
+                    <div class="stat-change negative">
+                        <i class="fas fa-arrow-down"></i>
+                        <span>-1 from last month</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="interviews-grid">
+                <!-- Interview Card 1 -->
+                <div class="interview-card">
+                    <div class="interview-header">
+                        <div>
+                            <div class="interview-title">Loan Officer - Kenya</div>
+                            <div class="interview-meta">
+                                <span>Completed: 2 days ago</span>
+                                <span>Duration: 08:42</span>
+                            </div>
+                        </div>
+                        <div class="interview-status status-completed">Completed</div>
+                    </div>
+                    
+                    <div class="score-display">
+                        <div class="score-value score-excellent">92%</div>
+                        <div class="score-label">Overall Score</div>
+                    </div>
+                    
+                    <div class="analysis-breakdown">
+                        <div class="breakdown-title">Performance Breakdown</div>
+                        <div class="breakdown-grid">
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Communication</span>
+                                <span class="breakdown-value">94%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Problem Solving</span>
+                                <span class="breakdown-value">89%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Technical Skills</span>
+                                <span class="breakdown-value">96%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Body Language</span>
+                                <span class="breakdown-value">88%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="interview-actions">
+                        <a href="#" class="action-btn primary">View Full Report</a>
+                        <a href="#" class="action-btn">Watch Replay</a>
+                    </div>
+                </div>
+                
+                <!-- Interview Card 2 -->
+                <div class="interview-card">
+                    <div class="interview-header">
+                        <div>
+                            <div class="interview-title">Frontend Developer - Remote</div>
+                            <div class="interview-meta">
+                                <span>Completed: 1 week ago</span>
+                                <span>Duration: 12:15</span>
+                            </div>
+                        </div>
+                        <div class="interview-status status-completed">Completed</div>
+                    </div>
+                    
+                    <div class="score-display">
+                        <div class="score-value score-good">85%</div>
+                        <div class="score-label">Overall Score</div>
+                    </div>
+                    
+                    <div class="analysis-breakdown">
+                        <div class="breakdown-title">Performance Breakdown</div>
+                        <div class="breakdown-grid">
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">JavaScript</span>
+                                <span class="breakdown-value">92%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">React</span>
+                                <span class="breakdown-value">88%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">CSS/Design</span>
+                                <span class="breakdown-value">79%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Problem Solving</span>
+                                <span class="breakdown-value">81%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="interview-actions">
+                        <a href="#" class="action-btn primary">View Full Report</a>
+                        <a href="#" class="action-btn">Watch Replay</a>
+                    </div>
+                </div>
+                
+                <!-- Interview Card 3 -->
+                <div class="interview-card">
+                    <div class="interview-header">
+                        <div>
+                            <div class="interview-title">Data Analyst - Financial Services</div>
+                            <div class="interview-meta">
+                                <span>Completed: 3 days ago</span>
+                                <span>Duration: 09:28</span>
+                            </div>
+                        </div>
+                        <div class="interview-status status-completed">Completed</div>
+                    </div>
+                    
+                    <div class="score-display">
+                        <div class="score-value score-excellent">90%</div>
+                        <div class="score-label">Overall Score</div>
+                    </div>
+                    
+                    <div class="analysis-breakdown">
+                        <div class="breakdown-title">Performance Breakdown</div>
+                        <div class="breakdown-grid">
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">SQL Skills</span>
+                                <span class="breakdown-value">95%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Python/R</span>
+                                <span class="breakdown-value">88%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Data Visualization</span>
+                                <span class="breakdown-value">92%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Statistical Analysis</span>
+                                <span class="breakdown-value">85%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="interview-actions">
+                        <a href="#" class="action-btn primary">View Full Report</a>
+                        <a href="#" class="action-btn">Watch Replay</a>
+                    </div>
+                </div>
+                
+                <!-- Interview Card 4 -->
+                <div class="interview-card">
+                    <div class="interview-header">
+                        <div>
+                            <div class="interview-title">Digital Marketing Specialist</div>
+                            <div class="interview-meta">
+                                <span>In Progress</span>
+                                <span>Time Left: 04:32</span>
+                            </div>
+                        </div>
+                        <div class="interview-status status-pending">In Progress</div>
+                    </div>
+                    
+                    <div class="score-display">
+                        <div class="score-value">--</div>
+                        <div class="score-label">Awaiting Analysis</div>
+                    </div>
+                    
+                    <div class="analysis-breakdown">
+                        <div class="breakdown-title">AI Analysis in Progress</div>
+                        <div class="breakdown-grid">
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">AI Cheating Detection</span>
+                                <span class="breakdown-value">Processing...</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Body Language</span>
+                                <span class="breakdown-value">Analyzing...</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Content Analysis</span>
+                                <span class="breakdown-value">Processing...</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Transcript</span>
+                                <span class="breakdown-value">Compiling...</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="interview-actions">
+                        <a href="interview.html" class="action-btn primary">Continue Interview</a>
+                        <a href="#" class="action-btn">Cancel</a>
+                    </div>
+                </div>
+                
+                <!-- Interview Card 5 -->
+                <div class="interview-card">
+                    <div class="interview-header">
+                        <div>
+                            <div class="interview-title">UX/UI Designer - E-commerce</div>
+                            <div class="interview-meta">
+                                <span>Completed: 2 weeks ago</span>
+                                <span>Duration: 11:05</span>
+                            </div>
+                        </div>
+                        <div class="interview-status status-completed">Completed</div>
+                    </div>
+                    
+                    <div class="score-display">
+                        <div class="score-value score-average">76%</div>
+                        <div class="score-label">Overall Score</div>
+                    </div>
+                    
+                    <div class="analysis-breakdown">
+                        <div class="breakdown-title">Performance Breakdown</div>
+                        <div class="breakdown-grid">
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Design Skills</span>
+                                <span class="breakdown-value">82%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">User Research</span>
+                                <span class="breakdown-value">79%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Prototyping</span>
+                                <span class="breakdown-value">85%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Communication</span>
+                                <span class="breakdown-value">58%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="interview-actions">
+                        <a href="#" class="action-btn primary">View Full Report</a>
+                        <a href="#" class="action-btn">Watch Replay</a>
+                    </div>
+                </div>
+                
+                <!-- Interview Card 6 -->
+                <div class="interview-card">
+                    <div class="interview-header">
+                        <div>
+                            <div class="interview-title">Customer Success Manager</div>
+                            <div class="interview-meta">
+                                <span>Completed: 1 month ago</span>
+                                <span>Duration: 07:52</span>
+                            </div>
+                        </div>
+                        <div class="interview-status status-failed">Not Selected</div>
+                    </div>
+                    
+                    <div class="score-display">
+                        <div class="score-value score-poor">64%</div>
+                        <div class="score-label">Overall Score</div>
+                    </div>
+                    
+                    <div class="analysis-breakdown">
+                        <div class="breakdown-title">Performance Breakdown</div>
+                        <div class="breakdown-grid">
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Client Management</span>
+                                <span class="breakdown-value">72%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Product Knowledge</span>
+                                <span class="breakdown-value">68%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Communication</span>
+                                <span class="breakdown-value">59%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Problem Solving</span>
+                                <span class="breakdown-value">57%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="interview-actions">
+                        <a href="#" class="action-btn primary">View Full Report</a>
+                        <a href="#" class="action-btn">Watch Replay</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Filter functionality
+        document.querySelector('.search-bar input').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const interviewCards = document.querySelectorAll('.interview-card');
+            
+            interviewCards.forEach(card => {
+                const title = card.querySelector('.interview-title').textContent.toLowerCase();
+                if (title.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+        
+        // Create placeholder pages for the demo
+        function createPlaceholderPage(filename, title) {
+            const content = `<!DOCTYPE html>
+            <html lang="en">
+            <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <title>${title} - Blurp</title>
+                <style>
+                    body { 
+                        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; 
+                        padding: 40px; 
+                        text-align: center; 
+                        background-color: #F9FAFB;
+                        color: #1A1D29;
+                    }
+                    h1 { margin-bottom: 20px; }
+                    a { 
+                        color: #00D084; 
+                        text-decoration: none;
+                        font-weight: 500;
+                    }
+                    .container {
+                        max-width: 600px;
+                        margin: 0 auto;
+                        background: white;
+                        padding: 40px;
+                        border-radius: 12px;
+                        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+                    }
+                </style>
+            </head>
+            <body>
+                <div class="container">
+                    <h1>${title}</h1>
+                    <p>This is a placeholder page for the Blurp demo.</p>
+                    <p><a href="myinterviews.html">← Back to My Interviews</a></p>
+                </div>
+            </body>
+            </html>`;
+            
+            // In a real implementation, you would save this as a file
+            console.log(`Placeholder page created: ${filename} - ${title}`);
+        }
+        
+        // Create the placeholder pages
+        createPlaceholderPage('dashboard.html', 'Hiring Dashboard');
+    </script>
+</body>
+</html>

@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merit - AI Interview</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        :root {
+            --primary: #000000;
+            --secondary: #FFFFFF;
+            --surface: #F5F5F5;
+            --border: #E5E5E5;
+            --text-primary: #000000;
+            --text-secondary: #666666;
+            --glow: rgba(0, 0, 0, 0.1);
+            --wave-color: #00D084;
+            --record-color: #DC2626;
+        }
+        
+        body {
+            background: var(--secondary);
+            color: var(--text-primary);
+            line-height: 1.4;
+            font-size: 12px;
+            height: 100vh;
+            overflow: hidden;
+            font-weight: 500;
+        }
+        
+        /* Main Layout */
+        .app-container {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            grid-template-rows: 45px 1fr 45px;
+            height: 100vh;
+            gap: 0;
+            padding: 14px;
+        }
+        
+        /* Header */
+        .header {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 0 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logo-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 5px;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 11px;
+        }
+        
+        .logo-text {
+            font-size: 14px;
+            font-weight: 700;
+        }
+        
+        .interview-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+        
+        .interview-title {
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        .interview-subtitle {
+            font-size: 10px;
+            color: var(--text-secondary);
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .icon-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 5px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 11px;
+            transition: all 0.2s ease;
+        }
+        
+        .icon-btn:hover {
+            background: var(--primary);
+            color: var(--secondary);
+        }
+        
+        /* Main Camera Area */
+        .camera-section {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .camera-feed {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .camera-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .recording-indicator {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--record-color);
+            color: var(--secondary);
+            padding: 6px 10px;
+            border-radius: 14px;
+            font-size: 10px;
+            font-weight: 600;
+            box-shadow: 0 2px 6px rgba(220, 38, 38, 0.3);
+        }
+        
+        .recording-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--secondary);
+            animation: pulse 1.5s infinite;
+        }
+        
+        .timer-display {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--primary);
+            color: var(--secondary);
+            padding: 6px 12px;
+            border-radius: 14px;
+            font-size: 12px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        
+        /* AI Captions */
+        .ai-captions {
+            position: absolute;
+            bottom: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 75%;
+            background: var(--primary);
+            border-radius: 8px;
+            padding: 10px 14px;
+            color: var(--secondary);
+            font-size: 11px;
+            line-height: 1.3;
+            text-align: center;
+            box-shadow: 0 4px 12px var(--glow);
+        }
+        
+        .caption-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 4px;
+            font-size: 9px;
+            color: var(--secondary);
+            opacity: 0.9;
+        }
+        
+        .caption-text {
+            min-height: 14px;
+        }
+        
+        .typing-indicator {
+            display: inline-block;
+            width: 3px;
+            height: 12px;
+            background: var(--secondary);
+            margin-left: 2px;
+            animation: blink 1s infinite;
+            vertical-align: middle;
+        }
+        
+        /* Control Panel */
+        .control-panel {
+            background: var(--surface);
+            border-radius: 10px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            border: 1px solid var(--border);
+            margin-left: 10px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .control-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: transform 0.5s ease;
+        }
+        
+        .control-panel.active::before {
+            transform: scaleX(1);
+        }
+        
+        .control-section {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .section-title {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .primary-control {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+        }
+        
+        .control-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            font-size: 14px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px var(--glow);
+        }
+        
+        .control-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px var(--glow);
+        }
+        
+        .control-btn.active {
+            animation: glowPulse 2s infinite;
+        }
+        
+        .control-btn.stop {
+            background: var(--record-color);
+        }
+        
+        .control-label {
+            font-size: 10px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+        
+        .audio-waveform {
+            width: 100%;
+            height: 28px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2px;
+            margin-top: 4px;
+        }
+        
+        .wave-bar {
+            width: 3px;
+            height: 14px;
+            background: var(--border);
+            border-radius: 2px;
+        }
+        
+        .wave-bar.active {
+            background: var(--wave-color);
+            animation: wave 1.5s infinite ease-in-out;
+        }
+        
+        /* Analysis Grid */
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        
+        .analysis-item {
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .analysis-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--glow), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .analysis-item.active {
+            border-color: var(--primary);
+            background: var(--secondary);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+        
+        .analysis-item.analyzing::before {
+            left: 100%;
+        }
+        
+        .analysis-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 5px;
+            background: var(--surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+        
+        .analysis-item.active .analysis-icon {
+            background: var(--primary);
+            color: var(--secondary);
+        }
+        
+        .analysis-label {
+            font-size: 9px;
+            color: var(--text-secondary);
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .analysis-value {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        
+        /* Analysis Results Panel */
+        .results-panel {
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .results-panel.active {
+            display: flex;
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .result-label {
+            font-size: 10px;
+            color: var(--text-secondary);
+        }
+        
+        .result-value {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        
+        .result-pass {
+            color: var(--wave-color);
+        }
+        
+        .result-fail {
+            color: var(--record-color);
+        }
+        
+        /* Technology Visualization */
+        .tech-visualization {
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .tech-process {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .tech-step {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .tech-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            background: var(--surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            color: var(--text-primary);
+        }
+        
+        .tech-label {
+            font-size: 8px;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+        
+        .tech-connector {
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+            position: relative;
+        }
+        
+        .tech-connector::after {
+            content: '→';
+            position: absolute;
+            right: -4px;
+            top: -6px;
+            font-size: 9px;
+            color: var(--text-secondary);
+        }
+        
+        /* Progress Section */
+        .progress-section {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .progress-label {
+            font-size: 10px;
+            color: var(--text-secondary);
+        }
+        
+        .progress-value {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.5s ease;
+            position: relative;
+        }
+        
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, var(--secondary), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        /* Footer */
+        .footer {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0 0 0;
+            border-top: 1px solid var(--border);
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            color: var(--text-secondary);
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--wave-color);
+        }
+        
+        .footer-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        @keyframes wave {
+            0%, 100% { transform: scaleY(0.5); }
+            50% { transform: scaleY(1.8); }
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 0 5px var(--glow); }
+            50% { box-shadow: 0 0 15px var(--primary); }
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .app-container {
+                grid-template-columns: 1fr;
+                grid-template-rows: 45px 1fr auto 45px;
+            }
+            
+            .control-panel {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">M</div>
+                <div class="logo-text">Merit</div>
+            </div>
+            
+            <div class="interview-info">
+                <div class="interview-title">SENIOR PRODUCT DESIGNER</div>
+                <div class="interview-subtitle">AI INTERVIEW SESSION</div>
+            </div>
+            
+            <div class="header-actions">
+                <button class="icon-btn">
+                    <i class="fas fa-cog"></i>
+                </button>
+                <button class="icon-btn">
+                    <i class="fas fa-question"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Main Camera Area -->
+        <div class="camera-section">
+            <video class="camera-feed" id="cameraFeed" autoplay muted></video>
+            
+            <div class="camera-overlay">
+                <div class="recording-indicator" id="recordingIndicator" style="display: none;">
+                    <div class="recording-dot"></div>
+                    <span>RECORDING</span>
+                </div>
+                
+                <div class="timer-display" id="timerDisplay">10:00</div>
+                
+                <!-- AI Voice Captions -->
+                <div class="ai-captions">
+                    <div class="caption-indicator">
+                        <i class="fas fa-robot"></i>
+                        <span>AI CAPTIONING ACTIVE</span>
+                    </div>
+                    <div class="caption-text" id="captionText">
+                        <span id="captionContent">READY TO BEGIN INTERVIEW</span>
+                        <span class="typing-indicator" id="typingIndicator" style="display: none;"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Control Panel -->
+        <div class="control-panel" id="controlPanel">
+            <div class="control-section">
+                <div class="section-title">CONTROLS</div>
+                <div class="primary-control">
+                    <button class="control-btn" id="controlBtn">
+                        <i class="fas fa-video" id="controlIcon"></i>
+                    </button>
+                    <div class="control-label" id="controlLabel">START INTERVIEW</div>
+                    
+                    <div class="audio-waveform" id="waveform">
+                        <!-- Wave bars will be generated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="control-section">
+                <div class="section-title">AI ANALYSIS</div>
+                <div class="analysis-grid">
+                    <div class="analysis-item" id="aiDetectionItem">
+                        <div class="analysis-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="analysis-label">AI RESPONSE DETECTION</div>
+                        <div class="analysis-value" id="aiDetectionValue">SCANNING</div>
+                    </div>
+                    
+                    <div class="analysis-item" id="bodyLanguageItem">
+                        <div class="analysis-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="analysis-label">BODY LANGUAGE</div>
+                        <div class="analysis-value" id="bodyLanguageValue">ANALYZING</div>
+                    </div>
+                    
+                    <div class="analysis-item" id="scoreAnalysisItem">
+                        <div class="analysis-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="analysis-label">SCORE ANALYSIS</div>
+                        <div class="analysis-value" id="scoreAnalysisValue">PROCESSING</div>
+                    </div>
+                    
+                    <div class="analysis-item" id="transcriptItem">
+                        <div class="analysis-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="analysis-label">TRANSCRIPT GEN</div>
+                        <div class="analysis-value" id="transcriptValue">READY</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analysis Results Panel -->
+            <div class="results-panel" id="resultsPanel">
+                <div class="section-title">ANALYSIS RESULTS</div>
+                <div class="result-item">
+                    <div class="result-label">AI Response Authenticity</div>
+                    <div class="result-value result-pass" id="resultAi">98% CLEAN</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">Body Language Score</div>
+                    <div class="result-value result-pass" id="resultBody">87% CONFIDENT</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">Overall Performance</div>
+                    <div class="result-value result-pass" id="resultScore">89% PASS</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">Transcript Quality</div>
+                    <div class="result-value result-pass" id="resultTranscript">100% COMPLETE</div>
+                </div>
+            </div>
+            
+            <div class="control-section">
+                <div class="section-title">AI TECHNOLOGY PROCESS</div>
+                <div class="tech-visualization">
+                    <div class="tech-process">
+                        <div class="tech-step">
+                            <div class="tech-icon">
+                                <i class="fas fa-microphone"></i>
+                            </div>
+                            <div class="tech-label">SPEECH CAPTURE</div>
+                        </div>
+                        <div class="tech-connector"></div>
+                        <div class="tech-step">
+                            <div class="tech-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div class="tech-label">NLP ANALYSIS</div>
+                        </div>
+                        <div class="tech-connector"></div>
+                        <div class="tech-step">
+                            <div class="tech-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="tech-label">AUTHENTICITY CHECK</div>
+                        </div>
+                        <div class="tech-connector"></div>
+                        <div class="tech-step">
+                            <div class="tech-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="tech-label">SCORING</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="control-section">
+                <div class="section-title">PROGRESS</div>
+                <div class="progress-section">
+                    <div class="progress-info">
+                        <div class="progress-label">INTERVIEW COMPLETION</div>
+                        <div class="progress-value" id="progressValue">0%</div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <div class="status-indicator">
+                <div class="status-dot"></div>
+                <span>AI SYSTEMS: ONLINE & READY</span>
+            </div>
+            
+            <div class="footer-actions">
+                <button class="icon-btn">
+                    <i class="fas fa-download"></i>
+                </button>
+                <button class="icon-btn">
+                    <i class="fas fa-share"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const controlBtn = document.getElementById('controlBtn');
+        const controlIcon = document.getElementById('controlIcon');
+        const controlLabel = document.getElementById('controlLabel');
+        const controlPanel = document.getElementById('controlPanel');
+        const cameraFeed = document.getElementById('cameraFeed');
+        const recordingIndicator = document.getElementById('recordingIndicator');
+        const timerDisplay = document.getElementById('timerDisplay');
+        const captionContent = document.getElementById('captionContent');
+        const typingIndicator = document.getElementById('typingIndicator');
+        const progressFill = document.getElementById('progressFill');
+        const progressValue = document.getElementById('progressValue');
+        const resultsPanel = document.getElementById('resultsPanel');
+        
+        // Analysis elements
+        const aiDetectionValue = document.getElementById('aiDetectionValue');
+        const bodyLanguageValue = document.getElementById('bodyLanguageValue');
+        const scoreAnalysisValue = document.getElementById('scoreAnalysisValue');
+        const transcriptValue = document.getElementById('transcriptValue');
+        
+        // Result elements
+        const resultAi = document.getElementById('resultAi');
+        const resultBody = document.getElementById('resultBody');
+        const resultScore = document.getElementById('resultScore');
+        const resultTranscript = document.getElementById('resultTranscript');
+        
+        // Interview state
+        let isRecording = false;
+        let timerInterval;
+        let minutes = 10;
+        let seconds = 0;
+        let stream = null;
+        let captionIndex = 0;
+        
+        // Simulated AI captions
+        const aiCaptions = [
+            "WELCOME TO YOUR AI INTERVIEW. I'LL BE ANALYZING YOUR RESPONSES IN REAL-TIME.",
+            "PLEASE TELL ME ABOUT YOUR EXPERIENCE WITH USER-CENTERED DESIGN METHODOLOGIES.",
+            "INTERESTING. HOW DO YOU APPROACH DESIGN VALIDATION WITH REAL USERS?",
+            "THAT'S A COMPREHENSIVE APPROACH. CAN YOU SHARE AN EXAMPLE OF A CHALLENGING DESIGN PROBLEM YOU SOLVED?",
+            "THANK YOU FOR THAT DETAILED EXAMPLE. HOW DO YOU STAY UPDATED WITH CURRENT DESIGN TRENDS?",
+            "GREAT INSIGHTS. NOW, DESCRIBE YOUR PROCESS FOR COLLABORATING WITH ENGINEERING TEAMS.",
+            "EXCELLENT. WHAT DESIGN TOOLS ARE YOU MOST PROFICIENT WITH AND WHY?",
+            "FINAL QUESTION: HOW DO YOU MEASURE THE SUCCESS OF A DESIGN IMPLEMENTATION?",
+            "THANK YOU FOR YOUR THOUGHTFUL RESPONSES. THE AI ANALYSIS IS NOW COMPLETE."
+        ];
+        
+        // Timer functionality
+        function updateTimer() {
+            timerInterval = setInterval(() => {
+                if (seconds === 0) {
+                    if (minutes === 0) {
+                        clearInterval(timerInterval);
+                        stopInterview();
+                        return;
+                    } else {
+                        minutes--;
+                        seconds = 59;
+                    }
+                } else {
+                    seconds--;
+                }
+                
+                // Format the timer display
+                const formattedMinutes = minutes.toString().padStart(2, '0');
+                const formattedSeconds = seconds.toString().padStart(2, '0');
+                timerDisplay.textContent = `${formattedMinutes}:${formattedSeconds}`;
+                
+                // Update progress
+                const totalSeconds = 10 * 60;
+                const elapsedSeconds = totalSeconds - (minutes * 60 + seconds);
+                const progress = (elapsedSeconds / totalSeconds) * 100;
+                progressFill.style.width = `${progress}%`;
+                progressValue.textContent = `${Math.round(progress)}%`;
+                
+                // Update AI analysis
+                updateAIAnalysis(progress);
+                
+                // Update captions based on progress
+                updateCaptions(progress);
+            }, 1000);
+        }
+        
+        // Update AI analysis metrics
+        function updateAIAnalysis(progress) {
+            if (progress < 5) return;
+            
+            // Activate analysis items with glowing effect
+            const analysisItems = [
+                document.getElementById('aiDetectionItem'),
+                document.getElementById('bodyLanguageItem'),
+                document.getElementById('scoreAnalysisItem'),
+                document.getElementById('transcriptItem')
+            ];
+            
+            // Sequential activation with delays
+            analysisItems.forEach((item, index) => {
+                setTimeout(() => {
+                    item.classList.add('active', 'analyzing');
+                    
+                    // Update values based on progress
+                    if (item.id === 'aiDetectionItem') {
+                        const detectionScore = 95 + Math.floor(Math.random() * 5);
+                        aiDetectionValue.textContent = `${detectionScore}% CLEAN`;
+                    } else if (item.id === 'bodyLanguageItem') {
+                        const bodyScore = 75 + Math.floor(Math.random() * 20);
+                        bodyLanguageValue.textContent = `${bodyScore}% CONFIDENT`;
+                    } else if (item.id === 'scoreAnalysisItem') {
+                        const score = 70 + Math.floor(Math.random() * 25);
+                        const passed = score >= 75 ? 'PASS' : 'REVIEW';
+                        scoreAnalysisValue.textContent = `${score}% ${passed}`;
+                    } else if (item.id === 'transcriptItem') {
+                        const completeness = Math.min(100, Math.floor(progress));
+                        transcriptValue.textContent = `${completeness}% COMPLETE`;
+                    }
+                    
+                    // Remove analyzing animation after completion
+                    setTimeout(() => {
+                        item.classList.remove('analyzing');
+                    }, 1000);
+                    
+                }, index * 800);
+            });
+        }
+        
+        // Update AI voice captions
+        function updateCaptions(progress) {
+            const captionThresholds = [5, 15, 30, 45, 55, 65, 75, 85, 95];
+            
+            for (let i = 0; i < captionThresholds.length; i++) {
+                if (progress >= captionThresholds[i] && captionIndex === i) {
+                    showCaption(i);
+                    captionIndex++;
+                    break;
+                }
+            }
+        }
+        
+        // Show caption with typing animation
+        function showCaption(index) {
+            const caption = aiCaptions[index];
+            let currentText = '';
+            let charIndex = 0;
+            
+            typingIndicator.style.display = 'inline-block';
+            captionContent.textContent = '';
+            
+            const typeInterval = setInterval(() => {
+                if (charIndex < caption.length) {
+                    currentText += caption.charAt(charIndex);
+                    captionContent.textContent = currentText;
+                    charIndex++;
+                } else {
+                    clearInterval(typeInterval);
+                    typingIndicator.style.display = 'none';
+                    
+                    // Auto-clear caption after delay
+                    if (index < aiCaptions.length - 1) {
+                        setTimeout(() => {
+                            captionContent.textContent = '';
+                        }, 3000);
+                    }
+                }
+            }, 30);
+        }
+        
+        // Start camera and interview
+        async function startInterview() {
+            try {
+                // Request camera access
+                stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { width: 1280, height: 720 },
+                    audio: true 
+                });
+                
+                // Show camera feed
+                cameraFeed.srcObject = stream;
+                
+                // Update UI for recording state
+                isRecording = true;
+                controlBtn.classList.add('active', 'stop');
+                controlIcon.className = 'fas fa-stop';
+                controlLabel.textContent = 'END INTERVIEW';
+                recordingIndicator.style.display = 'flex';
+                controlPanel.classList.add('active');
+                
+                // Start timer and waveform
+                updateTimer();
+                activateWaveform();
+                
+                // Show initial caption
+                setTimeout(() => showCaption(0), 1000);
+                
+            } catch (error) {
+                console.error('Error accessing camera:', error);
+                
+                // Fallback simulation
+                isRecording = true;
+                controlBtn.classList.add('active', 'stop');
+                controlIcon.className = 'fas fa-stop';
+                controlLabel.textContent = 'END INTERVIEW';
+                recordingIndicator.style.display = 'flex';
+                controlPanel.classList.add('active');
+                updateTimer();
+                activateWaveform();
+                
+                setTimeout(() => showCaption(0), 1000);
+            }
+        }
+        
+        // Stop interview
+        function stopInterview() {
+            isRecording = false;
+            
+            // Stop camera stream
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+            }
+            
+            // Update UI
+            controlBtn.classList.remove('active', 'stop');
+            controlIcon.className = 'fas fa-video';
+            controlLabel.textContent = 'START INTERVIEW';
+            recordingIndicator.style.display = 'none';
+            controlPanel.classList.remove('active');
+            clearInterval(timerInterval);
+            
+            // Stop waveform animation
+            deactivateWaveform();
+            
+            // Show final caption
+            showCaption(aiCaptions.length - 1);
+            
+            // Complete progress and finalize analysis
+            progressFill.style.width = '100%';
+            progressValue.textContent = '100%';
+            
+            // Final analysis results
+            setTimeout(() => {
+                aiDetectionValue.textContent = "98% CLEAN";
+                bodyLanguageValue.textContent = "87% CONFIDENT";
+                scoreAnalysisValue.textContent = "89% PASS";
+                transcriptValue.textContent = "100% COMPLETE";
+                
+                // Update results panel
+                resultAi.textContent = "98% CLEAN";
+                resultBody.textContent = "87% CONFIDENT";
+                resultScore.textContent = "89% PASS";
+                resultTranscript.textContent = "100% COMPLETE";
+                
+                // Show results panel
+                resultsPanel.classList.add('active');
+            }, 1000);
+        }
+        
+        // Create waveform animation
+        function createWaveform() {
+            const waveform = document.getElementById('waveform');
+            waveform.innerHTML = '';
+            
+            for (let i = 0; i < 24; i++) {
+                const bar = document.createElement('div');
+                bar.className = 'wave-bar';
+                bar.style.animationDelay = `${i * 0.05}s`;
+                waveform.appendChild(bar);
+            }
+        }
+        
+        // Activate waveform animation
+        function activateWaveform() {
+            document.querySelectorAll('.wave-bar').forEach(bar => {
+                bar.classList.add('active');
+            });
+        }
+        
+        // Deactivate waveform animation
+        function deactivateWaveform() {
+            document.querySelectorAll('.wave-bar').forEach(bar => {
+                bar.classList.remove('active');
+            });
+        }
+        
+        // Control button functionality
+        controlBtn.addEventListener('click', function() {
+            if (!isRecording) {
+                // Reset for new interview
+                minutes = 10;
+                seconds = 0;
+                timerDisplay.textContent = '10:00';
+                progressFill.style.width = '0%';
+                progressValue.textContent = '0%';
+                captionIndex = 0;
+                resultsPanel.classList.remove('active');
+                
+                // Reset analysis
+                aiDetectionValue.textContent = 'SCANNING';
+                bodyLanguageValue.textContent = 'ANALYZING';
+                scoreAnalysisValue.textContent = 'PROCESSING';
+                transcriptValue.textContent = 'READY';
+                
+                document.querySelectorAll('.analysis-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // Start new interview
+                startInterview();
+            } else {
+                stopInterview();
+            }
+        });
+        
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            createWaveform();
+        });
+    </script>
+</body>
+</html>

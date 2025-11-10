@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merit - Your Potential, On Record</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+        }
+        
+        :root {
+            --primary-black: #000000;
+            --primary-white: #FFFFFF;
+            --dark-text: #1A1D29;
+            --light-text: #6B7280;
+            --border-color: #E5E7EB;
+            --card-bg: #FFFFFF;
+            --bg-color: #F9FAFB;
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--dark-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            font-size: 14px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            padding: 18px 0;
+            background-color: transparent;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--primary-black);
+            color: var(--primary-white);
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-black);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+        
+        .nav-link {
+            font-size: 13px;
+            color: var(--dark-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-black);
+        }
+        
+        .cta-button {
+            background-color: var(--primary-black);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s ease;
+            font-size: 13px;
+        }
+        
+        .cta-button:hover {
+            background-color: #333333;
+            transform: translateY(-2px);
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 100px 0 60px;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .hero-text {
+            max-width: 550px;
+        }
+        
+        .hero-title {
+            font-size: 52px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: var(--primary-black);
+        }
+        
+        .hero-subtitle {
+            font-size: 17px;
+            color: var(--light-text);
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+        
+        .hero-highlight {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 35px;
+            padding: 18px;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        
+        .hero-highlight span {
+            color: var(--primary-black);
+            font-weight: 700;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+        }
+        
+        .secondary-button {
+            background-color: transparent;
+            color: var(--primary-black);
+            border: 1px solid var(--border-color);
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s ease;
+            font-size: 13px;
+        }
+        
+        .secondary-button:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+        
+        /* 3D Cube Container */
+        .cube-container {
+            width: 100%;
+            height: 350px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+        
+        .cube {
+            width: 160px;
+            height: 160px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate 20s infinite linear;
+        }
+        
+        .cube-face {
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            background: var(--primary-black);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            font-weight: 600;
+            overflow: hidden;
+        }
+        
+        .cube-face:nth-child(1) { 
+            transform: rotateY(0deg) translateZ(80px);
+        }
+        .cube-face:nth-child(2) { 
+            transform: rotateY(90deg) translateZ(80px);
+        }
+        .cube-face:nth-child(3) { 
+            transform: rotateY(180deg) translateZ(80px);
+        }
+        .cube-face:nth-child(4) { 
+            transform: rotateY(-90deg) translateZ(80px);
+        }
+        .cube-face:nth-child(5) { 
+            transform: rotateX(90deg) translateZ(80px);
+        }
+        .cube-face:nth-child(6) { 
+            transform: rotateX(-90deg) translateZ(80px);
+        }
+        
+        @keyframes rotate {
+            from { transform: rotateX(0) rotateY(0) rotateZ(0); }
+            to { transform: rotateX(360deg) rotateY(360deg) rotateZ(180deg); }
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background-color: var(--card-bg);
+        }
+        
+        .section-title {
+            font-size: 30px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary-black);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+        }
+        
+        .feature-card {
+            background-color: var(--bg-color);
+            border-radius: 10px;
+            padding: 35px 25px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            perspective: 1000px;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px) rotateX(5deg);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+        
+        .feature-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background-color: var(--primary-black);
+            color: var(--primary-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 22px;
+            transition: transform 0.5s ease;
+        }
+        
+        .feature-card:hover .feature-icon {
+            transform: rotateY(180deg);
+        }
+        
+        .feature-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 14px;
+            color: var(--primary-black);
+        }
+        
+        .feature-description {
+            font-size: 14px;
+            color: var(--light-text);
+            line-height: 1.5;
+        }
+        
+        /* How It Works Section */
+        .how-it-works {
+            padding: 80px 0;
+            position: relative;
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            max-width: 850px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            padding: 0 18px;
+            perspective: 1000px;
+        }
+        
+        .step-object {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 20px;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+        
+        .step-1 .step-object {
+            animation: rotate-step-1 8s infinite linear;
+        }
+        
+        .step-2 .step-object {
+            animation: rotate-step-2 10s infinite linear;
+        }
+        
+        .step-3 .step-object {
+            animation: rotate-step-3 12s infinite linear;
+        }
+        
+        .step-face {
+            position: absolute;
+            width: 110px;
+            height: 110px;
+            background: var(--primary-black);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            color: white;
+            text-align: center;
+            padding: 8px;
+            font-weight: 600;
+        }
+        
+        .step-1 .step-face:nth-child(1) { transform: rotateY(0deg) translateZ(55px); }
+        .step-1 .step-face:nth-child(2) { transform: rotateY(90deg) translateZ(55px); }
+        .step-1 .step-face:nth-child(3) { transform: rotateY(180deg) translateZ(55px); }
+        .step-1 .step-face:nth-child(4) { transform: rotateY(-90deg) translateZ(55px); }
+        .step-1 .step-face:nth-child(5) { transform: rotateX(90deg) translateZ(55px); }
+        .step-1 .step-face:nth-child(6) { transform: rotateX(-90deg) translateZ(55px); }
+        
+        .step-2 .step-face:nth-child(1) { transform: rotateY(0deg) translateZ(55px); }
+        .step-2 .step-face:nth-child(2) { transform: rotateY(90deg) translateZ(55px); }
+        .step-2 .step-face:nth-child(3) { transform: rotateY(180deg) translateZ(55px); }
+        .step-2 .step-face:nth-child(4) { transform: rotateY(-90deg) translateZ(55px); }
+        .step-2 .step-face:nth-child(5) { transform: rotateX(90deg) translateZ(55px); }
+        .step-2 .step-face:nth-child(6) { transform: rotateX(-90deg) translateZ(55px); }
+        
+        .step-3 .step-face:nth-child(1) { transform: rotateY(0deg) translateZ(55px); }
+        .step-3 .step-face:nth-child(2) { transform: rotateY(90deg) translateZ(55px); }
+        .step-3 .step-face:nth-child(3) { transform: rotateY(180deg) translateZ(55px); }
+        .step-3 .step-face:nth-child(4) { transform: rotateY(-90deg) translateZ(55px); }
+        .step-3 .step-face:nth-child(5) { transform: rotateX(90deg) translateZ(55px); }
+        .step-3 .step-face:nth-child(6) { transform: rotateX(-90deg) translateZ(55px); }
+        
+        @keyframes rotate-step-1 {
+            from { transform: rotateX(0) rotateY(0) rotateZ(0); }
+            to { transform: rotateX(360deg) rotateY(180deg) rotateZ(90deg); }
+        }
+        
+        @keyframes rotate-step-2 {
+            from { transform: rotateX(0) rotateY(0) rotateZ(0); }
+            to { transform: rotateX(180deg) rotateY(360deg) rotateZ(180deg); }
+        }
+        
+        @keyframes rotate-step-3 {
+            from { transform: rotateX(0) rotateY(0) rotateZ(0); }
+            to { transform: rotateX(270deg) rotateY(90deg) rotateZ(360deg); }
+        }
+        
+        .step-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--primary-black);
+        }
+        
+        .step-description {
+            font-size: 13px;
+            color: var(--light-text);
+            line-height: 1.5;
+        }
+        
+        /* Success Stories Section */
+        .success-stories {
+            padding: 80px 0;
+            background-color: var(--card-bg);
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background-color: var(--bg-color);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            transform-style: preserve-3d;
+        }
+        
+        .testimonial-card:hover {
+            transform: rotateY(5deg) translateY(-5px);
+        }
+        
+        .testimonial-text {
+            font-size: 14px;
+            color: var(--dark-text);
+            line-height: 1.5;
+            margin-bottom: 18px;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .author-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: #E5E7EB;
+            overflow: hidden;
+            transition: transform 0.5s ease;
+        }
+        
+        .testimonial-card:hover .author-avatar {
+            transform: rotateY(180deg);
+        }
+        
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--primary-black);
+        }
+        
+        .author-info p {
+            font-size: 13px;
+            color: var(--light-text);
+        }
+        
+        /* For Companies Section */
+        .for-companies {
+            padding: 80px 0;
+            position: relative;
+        }
+        
+        .companies-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        .company-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 35px 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .company-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--primary-black);
+            color: var(--primary-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        
+        .company-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--primary-black);
+        }
+        
+        .company-description {
+            font-size: 14px;
+            color: var(--light-text);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        
+        .company-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+        
+        .company-features li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+            font-size: 14px;
+        }
+        
+        .company-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary-black);
+            font-weight: bold;
+        }
+        
+        .data-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+        
+        .data-tag {
+            background-color: var(--bg-color);
+            color: var(--dark-text);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            border: 1px solid var(--border-color);
+        }
+        
+        /* 3D Network Animation */
+        .network-container {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+            margin: 25px 0;
+        }
+        
+        .network {
+            width: 180px;
+            height: 180px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: float-network 8s ease-in-out infinite;
+        }
+        
+        .node {
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--primary-black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 9px;
+            font-weight: 600;
+            transform-style: preserve-3d;
+        }
+        
+        .node-1 {
+            top: 20%;
+            left: 20%;
+            animation: pulse 4s infinite;
+        }
+        
+        .node-2 {
+            top: 20%;
+            right: 20%;
+            animation: pulse 4s infinite 0.5s;
+        }
+        
+        .node-3 {
+            bottom: 20%;
+            left: 20%;
+            animation: pulse 4s infinite 1s;
+        }
+        
+        .node-4 {
+            bottom: 20%;
+            right: 20%;
+            animation: pulse 4s infinite 1.5s;
+        }
+        
+        .node-5 {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 45px;
+            height: 45px;
+            animation: pulse 4s infinite 2s;
+        }
+        
+        .connection {
+            position: absolute;
+            background: var(--primary-black);
+            height: 2px;
+            transform-origin: 0 0;
+        }
+        
+        .conn-1 { width: 80px; top: 30%; left: 30%; transform: rotate(45deg); animation: glow 3s infinite; }
+        .conn-2 { width: 80px; top: 30%; right: 30%; transform: rotate(-45deg); animation: glow 3s infinite 0.3s; }
+        .conn-3 { width: 80px; bottom: 30%; left: 30%; transform: rotate(-45deg); animation: glow 3s infinite 0.6s; }
+        .conn-4 { width: 80px; bottom: 30%; right: 30%; transform: rotate(45deg); animation: glow 3s infinite 0.9s; }
+        .conn-5 { width: 60px; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(0deg); animation: glow 3s infinite 1.2s; }
+        
+        @keyframes float-network {
+            0%, 100% { transform: translateY(0) rotateX(5deg) rotateY(5deg); }
+            50% { transform: translateY(-10px) rotateX(-5deg) rotateY(-5deg); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+        
+        @keyframes glow {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+            text-align: center;
+            background-color: var(--primary-black);
+            color: var(--primary-white);
+        }
+        
+        .cta-title {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+        
+        .cta-subtitle {
+            font-size: 16px;
+            margin-bottom: 35px;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+        
+        .cta-button-white {
+            background-color: var(--primary-white);
+            color: var(--primary-black);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s ease;
+            font-size: 14px;
+        }
+        
+        .cta-button-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Footer */
+        footer {
+            padding: 50px 0 25px;
+            background-color: var(--primary-black);
+            color: var(--primary-white);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 35px;
+            margin-bottom: 35px;
+        }
+        
+        .footer-column h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.2s ease;
+            font-size: 13px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-white);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-title {
+                font-size: 42px;
+            }
+            
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+            
+            .cube-container {
+                height: 280px;
+            }
+            
+            .steps {
+                flex-direction: column;
+                gap: 50px;
+            }
+            
+            .companies-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 32px;
+            }
+            
+            .hero-subtitle {
+                font-size: 15px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
+            
+            .cube {
+                width: 140px;
+                height: 140px;
+            }
+            
+            .cube-face {
+                width: 140px;
+                height: 140px;
+                font-size: 12px;
+            }
+            
+            .cube-face:nth-child(1) { transform: rotateY(0deg) translateZ(70px); }
+            .cube-face:nth-child(2) { transform: rotateY(90deg) translateZ(70px); }
+            .cube-face:nth-child(3) { transform: rotateY(180deg) translateZ(70px); }
+            .cube-face:nth-child(4) { transform: rotateY(-90deg) translateZ(70px); }
+            .cube-face:nth-child(5) { transform: rotateX(90deg) translateZ(70px); }
+            .cube-face:nth-child(6) { transform: rotateX(-90deg) translateZ(70px); }
+            
+            .step-object {
+                width: 90px;
+                height: 90px;
+            }
+            
+            .step-face {
+                width: 90px;
+                height: 90px;
+                font-size: 11px;
+            }
+            
+            .step-1 .step-face:nth-child(1) { transform: rotateY(0deg) translateZ(45px); }
+            .step-1 .step-face:nth-child(2) { transform: rotateY(90deg) translateZ(45px); }
+            .step-1 .step-face:nth-child(3) { transform: rotateY(180deg) translateZ(45px); }
+            .step-1 .step-face:nth-child(4) { transform: rotateY(-90deg) translateZ(45px); }
+            .step-1 .step-face:nth-child(5) { transform: rotateX(90deg) translateZ(45px); }
+            .step-1 .step-face:nth-child(6) { transform: rotateX(-90deg) translateZ(45px); }
+            
+            .step-2 .step-face:nth-child(1) { transform: rotateY(0deg) translateZ(45px); }
+            .step-2 .step-face:nth-child(2) { transform: rotateY(90deg) translateZ(45px); }
+            .step-2 .step-face:nth-child(3) { transform: rotateY(180deg) translateZ(45px); }
+            .step-2 .step-face:nth-child(4) { transform: rotateY(-90deg) translateZ(45px); }
+            .step-2 .step-face:nth-child(5) { transform: rotateX(90deg) translateZ(45px); }
+            .step-2 .step-face:nth-child(6) { transform: rotateX(-90deg) translateZ(45px); }
+            
+            .step-3 .step-face:nth-child(1) { transform: rotateY(0deg) translateZ(45px); }
+            .step-3 .step-face:nth-child(2) { transform: rotateY(90deg) translateZ(45px); }
+            .step-3 .step-face:nth-child(3) { transform: rotateY(180deg) translateZ(45px); }
+            .step-3 .step-face:nth-child(4) { transform: rotateY(-90deg) translateZ(45px); }
+            .step-3 .step-face:nth-child(5) { transform: rotateX(90deg) translateZ(45px); }
+            .step-3 .step-face:nth-child(6) { transform: rotateX(-90deg) translateZ(45px); }
+            
+            .network {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">M</div>
+                    <div class="logo-text">Merit</div>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="#features" class="nav-link">How It Works</a>
+                    <a href="#success-stories" class="nav-link">Success Stories</a>
+                    <a href="#for-companies" class="nav-link">For Companies</a>
+                </div>
+                
+                <a href="homepage.html" class="cta-button">Get Started</a>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">Your Potential, On Record</h1>
+                    <p class="hero-subtitle">Merit replaces the outdated resume with AI-powered interviews that measure real capability. Show what you can do, not just where you've been.</p>
+                    
+                    <div class="hero-highlight">
+                        <span>100K+</span> high-quality jobs are waiting for your 10-minute interview
+                    </div>
+                    
+                    <div class="hero-buttons">
+                        <a href="homepage.html" class="cta-button">Start Your Interview</a>
+                        <a href="#how-it-works" class="secondary-button">Learn More</a>
+                    </div>
+                </div>
+                
+                <div class="cube-container">
+                    <div class="cube">
+                        <div class="cube-face">AI Response Detection</div>
+                        <div class="cube-face">Body Language Reading</div>
+                        <div class="cube-face">Score Analysis</div>
+                        <div class="cube-face">Data Labeling Bonus</div>
+                        <div class="cube-face">Multi-Modal AI</div>
+                        <div class="cube-face">Real-time Assessment</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">The End of the Resume Era</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="feature-title">AI-Powered Assessment</h3>
+                    <p class="feature-description">Our multi-modal AI analyzes not just what you say, but how you solve problems, communicate, and think under pressure.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="feature-title">Data-Driven Matching</h3>
+                    <p class="feature-description">Get matched with opportunities that truly fit your capabilities, not just your resume keywords.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-universal-access"></i>
+                    </div>
+                    <h3 class="feature-title">True Meritocracy</h3>
+                    <p class="feature-description">Break free from pedigree bias. Your skills and potential are what matter, not where you went to school.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How Merit Works</h2>
+            
+            <div class="steps">
+                <div class="step step-1">
+                    <div class="step-object">
+                        <div class="step-face">Find Jobs</div>
+                        <div class="step-face">Browse</div>
+                        <div class="step-face">Search</div>
+                        <div class="step-face">Filter</div>
+                        <div class="step-face">Explore</div>
+                        <div class="step-face">Discover</div>
+                    </div>
+                    <h3 class="step-title">Find Opportunities</h3>
+                    <p class="step-description">Browse jobs tailored to your skills and interests from top companies worldwide.</p>
+                </div>
+                
+                <div class="step step-2">
+                    <div class="step-object">
+                        <div class="step-face">Interview</div>
+                        <div class="step-face">10 Minutes</div>
+                        <div class="step-face">AI Analysis</div>
+                        <div class="step-face">Show Skills</div>
+                        <div class="step-face">Prove Value</div>
+                        <div class="step-face">Demonstrate</div>
+                    </div>
+                    <h3 class="step-title">Complete Your Interview</h3>
+                    <p class="step-description">Showcase your abilities in a 10-minute AI-powered interview that measures real capability.</p>
+                </div>
+                
+                <div class="step step-3">
+                    <div class="step-object">
+                        <div class="step-face">Get Hired</div>
+                        <div class="step-face">Match</div>
+                        <div class="step-face">Connect</div>
+                        <div class="step-face">Success</div>
+                        <div class="step-face">Career</div>
+                        <div class="step-face">Growth</div>
+                    </div>
+                    <h3 class="step-title">Get Matched</h3>
+                    <p class="step-description">Our algorithm connects you with companies where your skills are the perfect fit.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Success Stories Section -->
+    <section class="success-stories" id="success-stories">
+        <div class="container">
+            <h2 class="section-title">Success Stories</h2>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"After 50 ignored resumes, Merit got me three interviews in one week. I finally got a job where my skills are valued, not just my degree."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="Images/ima1.jpeg" alt="Sarah K.">
+                        </div>
+                        <div class="author-info">
+                            <h4>Sarah K.</h4>
+                            <p>Software Engineer at TechCorp</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"We reduced our bad hire rate from 40% to 8% using Merit. The AI assessment is simply more accurate than any resume screening."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="Images/ima2.jpeg" alt="David M.">
+                        </div>
+                        <div class="author-info">
+                            <h4>David M.</h4>
+                            <p>HR Director at Global Solutions</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"As someone without a traditional background, Merit gave me a chance to prove my skills. I landed my dream job in AI research."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="Images/ima3.jpeg" alt="James O.">
+                        </div>
+                        <div class="author-info">
+                            <h4>James O.</h4>
+                            <p>AI Researcher at NeuroTech</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- For Companies Section -->
+    <section class="for-companies" id="for-companies">
+        <div class="container">
+            <h2 class="section-title">For Companies</h2>
+            
+            <div class="companies-grid">
+                <!-- Left Card: Vetted Professionals -->
+                <div class="company-card">
+                    <div class="company-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="company-title">Vetted Professionals</h3>
+                    <p class="company-description">Access pre-screened, qualified candidates who have proven their capabilities through our AI-powered assessment system.</p>
+                    
+                    <ul class="company-features">
+                        <li>AI-verified skill assessments</li>
+                        <li>Pre-screened candidate pool</li>
+                        <li>85% reduction in bad hires</li>
+                        <li>Faster time-to-hire</li>
+                        <li>Higher quality candidates</li>
+                    </ul>
+                    
+                    <a href="#post-job" class="cta-button">Post a Job</a>
+                </div>
+                
+                <!-- Right Card: Labeled Data -->
+                <div class="company-card">
+                    <div class="company-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3 class="company-title">Labeled Training Data</h3>
+                    <p class="company-description">Access our extensive dataset of labeled interview data to train and improve your own AI models and hiring systems.</p>
+                    
+                    <div class="data-tags">
+                        <span class="data-tag">Code Quality</span>
+                        <span class="data-tag">Communication</span>
+                        <span class="data-tag">Problem Solving</span>
+                        <span class="data-tag">Technical Skills</span>
+                        <span class="data-tag">Leadership</span>
+                        <span class="data-tag">Cultural Fit</span>
+                    </div>
+                    
+                    <div class="network-container">
+                        <div class="network">
+                            <div class="node node-1">Data</div>
+                            <div class="node node-2">AI</div>
+                            <div class="node node-3">Models</div>
+                            <div class="node node-4">Training</div>
+                            <div class="node node-5">Merit</div>
+                            
+                            <div class="connection conn-1"></div>
+                            <div class="connection conn-2"></div>
+                            <div class="connection conn-3"></div>
+                            <div class="connection conn-4"></div>
+                            <div class="connection conn-5"></div>
+                        </div>
+                    </div>
+                    
+                    <a href="#book-demo" class="cta-button">Book a Demo</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title">Ready to Show Your True Potential?</h2>
+            <p class="cta-subtitle">Join thousands who have already escaped the resume trap and found careers that match their capabilities.</p>
+            <a href="homepage.html" class="cta-button-white">Start Your Merit Journey</a>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Merit</h3>
+                    <ul class="footer-links">
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#careers">Careers</a></li>
+                        <li><a href="#press">Press</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>For Candidates</h3>
+                    <ul class="footer-links">
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#success-stories">Success Stories</a></li>
+                        <li><a href="#help-center">Help Center</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>For Companies</h3>
+                    <ul class="footer-links">
+                        <li><a href="#solutions">Solutions</a></li>
+                        <li><a href="#enterprise">Enterprise</a></li>
+                        <li><a href="#case-studies">Case Studies</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Connect</h3>
+                    <ul class="footer-links">
+                        <li><a href="#twitter">Twitter</a></li>
+                        <li><a href="#linkedin">LinkedIn</a></li>
+                        <li><a href="#instagram">Instagram</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Merit. All rights reserved. The future of hiring is here.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
